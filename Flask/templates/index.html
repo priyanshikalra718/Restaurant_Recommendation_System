@@ -1,0 +1,253 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Restaurant Recommendation System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #222;
+            color: #fff;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+        }
+
+        header div {
+            display: flex;
+            gap: 15px;
+        }
+
+        button {
+            background-color: #555;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #333;
+        }
+
+        .middle-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: auto;
+            flex: 1;
+        }
+
+        .text {
+            flex: 1;
+            padding: 20px;
+            min-width: 300px;
+        }
+
+        .text h2 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #111;
+        }
+
+        .text p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .image {
+            flex: 1;
+            padding: 20px;
+            min-width: 300px;
+        }
+
+        .image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 768px) {
+            .middle-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .text, .image {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Restaurant Recommendation System</h1>
+        <div>
+            <button onclick="location.href='/'">Home</button>
+            <button onclick="location.href='/recommend'">Recommend</button>
+        </div>
+    </header>
+
+    <div class="middle-content">
+        <div class="text">
+            <h2>Build a Recommendation System with Ease!</h2>
+            <p>
+                In today's world full of options, recommender systems help users make smart choices —
+                from food to entertainment. This system uses reviews to recommend restaurants
+                with similar positive experiences and ranks them by rating.
+            </p>
+            <h2>Try It Now</h2>
+            <button onclick="location.href='/recommend'">Get Recommendations</button>
+        </div>
+        <div class="image">
+            <img src="{{ url_for('static', filename='image.jpeg') }}" alt="Restaurant Illustration">
+        </div>
+    </div>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Recommendation System</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #0f172a;
+            color: white;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        h1 {
+            color: #ff4d4d;
+            font-size: 28px;
+        }
+
+        .nav-buttons button {
+            margin-left: 12px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #ff4d4d, #ff7b00);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255,77,77,0.3);
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 85vh;
+            padding: 40px;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .text {
+            flex: 1;
+            min-width: 320px;
+        }
+
+        .text h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .text p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #d1d5db;
+            margin-bottom: 30px;
+        }
+
+        .image {
+            flex: 1;
+            min-width: 320px;
+        }
+
+        .image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>FoodAI Recommender</h1>
+    <div class="nav-buttons">
+        <button onclick="location.href='/'">Home</button>
+        <button onclick="location.href='/recommend'">Recommend</button>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="text">
+        <h2>Discover Your Next Favorite Restaurant</h2>
+        <p>
+            Smart restaurant recommendations powered by reviews, cuisine intelligence,
+            and customer satisfaction. Find top-rated restaurants instantly with an
+            elegant AI-powered recommendation engine.
+        </p>
+        <button onclick="location.href='/recommend'">Explore Recommendations</button>
+    </div>
+
+    <div class="image">
+        <img src="{{ url_for('static', filename='image.jpeg') }}" alt="Restaurant Image">
+    </div>
+</section>
+
+</body>
+</html>
